@@ -301,13 +301,20 @@
       text-align: center;
     }
     .free-box img.cover-main {
-      width: min(280px, 80vw);
-      aspect-ratio: 1;
-      object-fit: cover;
+      /* Явный квадрат: иначе height из HTML-атрибутов может вытянуть круг в овал. */
+      --cover-size: min(280px, 80vw);
+      width: var(--cover-size);
+      height: var(--cover-size);
+      max-width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      object-position: center;
       border-radius: 50%;
       border: 2px solid var(--card-border);
-      margin-bottom: 16px;
+      margin: 0 auto 16px;
+      display: block;
       box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+      background: rgba(0, 0, 0, 0.2);
     }
     .free-box p.desc {
       text-align: left;
@@ -371,16 +378,22 @@
       flex-wrap: wrap;
       gap: 16px;
       justify-content: center;
+      align-items: flex-start;
       margin: 0 auto 24px;
     }
     .about-founder-photo {
+      /* Сохраняем натуральные пропорции (второе фото ландшафт 800×533, не квадрат). */
       width: 100%;
       max-width: 420px;
-      flex: 1 1 280px;
+      height: auto;
+      flex: 0 1 420px;
       display: block;
+      object-fit: contain;
+      object-position: center;
       border-radius: 16px;
       border: 2px solid var(--card-border);
       box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+      background: rgba(0, 0, 0, 0.15);
     }
     .about-founder-prose p {
       text-align: left;
@@ -578,8 +591,11 @@
     .card-img-wrap img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      /* contain: круглые CD/обложки не сплющиваются в овал внутри круглой карточки. */
+      object-fit: contain;
+      object-position: center;
       display: block;
+      background: #2a0f4a;
     }
     .card-emoji {
       position: absolute;
@@ -691,14 +707,17 @@
       box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
     }
     .modal-cover {
-      width: 100%;
+      width: min(280px, 100%);
+      height: min(280px, 100%);
       max-width: 280px;
-      aspect-ratio: 1;
-      object-fit: cover;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      object-position: center;
       border-radius: 50%;
       display: block;
       margin: 0 auto 14px;
       border: 1px solid var(--card-border);
+      background: rgba(0, 0, 0, 0.2);
     }
     .modal-title {
       font-size: 1.05rem;
@@ -839,14 +858,18 @@
       color: var(--gold);
     }
     .purchase-player-cover {
-      width: min(220px, 72vw);
-      aspect-ratio: 1;
-      object-fit: cover;
+      --cover-size: min(220px, 72vw);
+      width: var(--cover-size);
+      height: var(--cover-size);
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      object-position: center;
       border-radius: 50%;
       border: 2px solid rgba(255, 215, 0, 0.45);
       box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
       margin: 0 auto 14px;
       display: block;
+      background: rgba(0, 0, 0, 0.2);
     }
     .purchase-player-title {
       margin: 0 0 16px;
@@ -1160,7 +1183,7 @@
       <h2 class="section-title">🎁 FREE GIFT from Michael</h2>
       <p class="section-sub">A special divine sound for harmony and positive energy in your home and life.</p>
       <div class="free-box" id="free-box">
-        <img class="cover-main" id="free-cover-img" alt="Divine sound Super Feng Shui — free Musicacupuncture healing music" width="480" height="480" loading="lazy" decoding="async" />
+        <img class="cover-main" id="free-cover-img" alt="Divine sound Super Feng Shui — free Musicacupuncture healing music" width="496" height="500" loading="lazy" decoding="async" />
         <h3 style="color: var(--gold); margin: 0 0 12px;">Divine sound Super Feng Shui from God</h3>
         <p class="desc" id="free-desc"></p>
         <button type="button" class="btn-gold" id="btn-download-free">⬇️ Download again</button>
@@ -1284,8 +1307,8 @@
           </button>
         </div>
         <div class="about-founder-photos">
-          <img class="about-founder-photo" id="about-founder-photo" src="" alt="Michael B. Johnsson, founder of Musicacupuncture Music Acupuncture" width="420" height="420" loading="lazy" decoding="async" />
-          <img class="about-founder-photo" id="about-founder-photo-2" src="" alt="Michael B. Johnsson outdoors — Musicacupuncture founder" width="420" height="420" loading="lazy" decoding="async" />
+          <img class="about-founder-photo" id="about-founder-photo" src="" alt="Michael B. Johnsson, founder of Musicacupuncture Music Acupuncture" width="1024" height="1024" loading="lazy" decoding="async" />
+          <img class="about-founder-photo" id="about-founder-photo-2" src="" alt="Michael B. Johnsson outdoors — Musicacupuncture founder" width="800" height="533" loading="lazy" decoding="async" />
         </div>
         <div class="about-founder-prose">
           <p>

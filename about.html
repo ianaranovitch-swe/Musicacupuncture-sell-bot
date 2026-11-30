@@ -121,17 +121,23 @@
       flex-wrap: wrap;
       gap: 16px;
       justify-content: center;
+      align-items: flex-start;
       margin: 0 auto 28px;
       max-width: 880px;
     }
     .portrait {
+      /* Не навязываем квадрат: второе фото 800×533 (ландшафт). */
       width: 100%;
       max-width: 420px;
-      flex: 1 1 280px;
+      height: auto;
+      flex: 0 1 420px;
       display: block;
+      object-fit: contain;
+      object-position: center;
       border-radius: 16px;
       border: 2px solid var(--card-border);
       box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+      background: rgba(0, 0, 0, 0.15);
     }
     .prose p {
       margin: 0 0 1.1em;
@@ -178,8 +184,8 @@
       </button>
     </div>
     <div class="portraits">
-      <img class="portrait" src="assets/about-michael.png" width="420" height="420" loading="lazy" decoding="async" alt="Michael B. Johnsson, founder of Musicacupuncture Music Acupuncture" />
-      <img class="portrait" src="assets/about-michael-2.png" width="420" height="420" loading="lazy" decoding="async" alt="Michael B. Johnsson outdoors — Musicacupuncture founder" />
+      <img class="portrait" src="assets/about-michael.png" width="1024" height="1024" loading="lazy" decoding="async" alt="Michael B. Johnsson, founder of Musicacupuncture Music Acupuncture" />
+      <img class="portrait" src="assets/about-michael-2.png" width="800" height="533" loading="lazy" decoding="async" alt="Michael B. Johnsson outdoors — Musicacupuncture founder" />
     </div>
     <div class="prose">
       <p>
